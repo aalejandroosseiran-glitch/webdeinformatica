@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora PAU - Comunitat Valenciana</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><div class="brand-title">Web de Alejandro</div><div class="brand-subtitle">Historia + widgets interactivos</div></a><nav class="nav"><a href="index.html" class="">Inicio</a>
+<a href="decada-moderada.html" class="">Década Moderada</a>
+<a href="bienio-progresista.html" class="">Bienio Progresista</a>
+<a href="union-liberal.html" class="">Unión Liberal</a>
+<a href="revolucion-1868.html" class="">Revolución 1868</a>
+<a href="sexenio-democratico.html" class="">Sexenio Democrático</a>
+<a href="widgets.html" class="">Widgets</a>
+<a href="calculadora-pau.html" class="active">Calculadora PAU</a>
+<a href="contacto.html" class="">Contacto</a></nav></div></header>
+  <section class="hero">
+    <div class="hero-card">
+      <div class="hero-copy">
+        <span class="eyebrow">Historia de España</span>
+        <h1 class="gradient-text">Calculadora de nota PAU</h1>
+        <p>He añadido tu calculadora como una página nueva, integrada dentro del estilo general de la web para que no parezca un elemento separado del resto del proyecto.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="widgets.html">Ver widgets</a>
+          <a class="btn btn-secondary" href="calculadora-pau.html">Ir a la calculadora PAU</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Manifiesto_de_Manzanares.jpg/800px-Manifiesto_de_Manzanares.jpg" alt="Calculadora PAU" loading="eager" referrerpolicy="no-referrer" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/No_image_available.svg/800px-No_image_available.svg.png'; this.alt='Imagen no disponible';" />
+      </div>
+    </div>
+  </section>
+
+  <main class="page-main">
+    <section class="calculator-shell">
+      <div class="calculator-card">
+        <h1 class="gradient-text" style="text-align:center; font-size:2.5rem; margin-bottom:.3rem;">🎓 Calculadora PAU</h1>
+        <p class="subtitle">Comunitat Valenciana - Calcula tu nota de admisión</p>
+
+        <div class="card">
+          <h2>Nota Media Bachillerato</h2>
+          <div class="form-group">
+            <label>Nota media de Bachillerato (0-10)</label>
+            <input type="number" id="nota_bach" min="0" max="10" step="0.01" placeholder="Ej: 7.85">
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Fase Obligatoria (5 exámenes)</h2>
+          <p class="lead" style="font-size:.9rem; margin-bottom:1rem;">5 exámenes obligatorios en la Comunitat Valenciana. Cada uno sobre 10 puntos.</p>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Lengua Castellana y Literatura II</label>
+              <input type="number" id="lengua" min="0" max="10" step="0.01" placeholder="0-10">
+            </div>
+            <div class="form-group">
+              <label>Valencià: Llengua i Literatura II</label>
+              <input type="number" id="valencia" min="0" max="10" step="0.01" placeholder="0-10">
+            </div>
+            <div class="form-group">
+              <label>Idioma Extranjero (Inglés, Francés...)</label>
+              <input type="number" id="idioma" min="0" max="10" step="0.01" placeholder="0-10">
+            </div>
+            <div class="form-group">
+              <label>Historia de España / Filosofía</label>
+              <input type="number" id="historia" min="0" max="10" step="0.01" placeholder="0-10">
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:15px;">
+            <label>Materia de modalidad (Matemáticas, Latín, etc.)</label>
+            <input type="number" id="modalidad" min="0" max="10" step="0.01" placeholder="0-10">
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Fase de Admisión (Voluntaria)</h2>
+          <p class="lead" style="font-size:.9rem; margin-bottom:1rem;">Hasta 2 asignaturas que ponderen 0.2 para tu carrera. Solo cuentan si sacas más de 5.</p>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Específica 1 (pond. 0.2)</label>
+              <input type="number" id="especifica1" min="0" max="10" step="0.01" placeholder="0-10 (opcional)">
+            </div>
+            <div class="form-group">
+              <label>Específica 2 (pond. 0.2)</label>
+              <input type="number" id="especifica2" min="0" max="10" step="0.01" placeholder="0-10 (opcional)">
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="calcularNota()" style="width:100%;">📊 CALCULAR MI NOTA DE ADMISIÓN</button>
+
+        <div class="resultado" id="resultado">
+          <div class="nota-grande" id="nota_final">0.000</div>
+          <div class="nota-label">Nota de Admisión (sobre 14)</div>
+          <div class="desglose">
+            <div class="desglose-item"><span class="valor" id="res_bach">-</span><span class="etiqueta">60% Bachillerato</span></div>
+            <div class="desglose-item"><span class="valor" id="res_fase">-</span><span class="etiqueta">40% Fase Obligatoria</span></div>
+            <div class="desglose-item"><span class="valor" id="res_base">-</span><span class="etiqueta">Nota Base (máx 10)</span></div>
+            <div class="desglose-item"><span class="valor" id="res_extra">-</span><span class="etiqueta">Puntos Extra (máx 4)</span></div>
+          </div>
+          <div class="info-box" id="mensaje"></div>
+        </div>
+
+        <div class="formula-card" style="margin-top:20px;">
+          <h2>📐 Fórmula (Comunitat Valenciana)</h2>
+          <p style="color:#d8e4ff; line-height:1.8;">
+            <strong style="color:#7cffb2;">Nota Base</strong> = (0.6 × Nota Bach) + (0.4 × Media 5 exámenes)<br>
+            <strong style="color:#77e3ff;">Nota Admisión</strong> = Nota Base + (E1 × 0.2) + (E2 × 0.2)<br><br>
+            <span style="color:#b9c6de;">Los 5 exámenes: Castellano, Valencià, Idioma, Historia/Filosofía, Modalidad.<br>Máximo: 10 (base) + 4 (específicas) = <strong>14 puntos</strong>.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><p>© 2026 Trabajo de Historia — Alejandro</p><p>Diseño renovado y estructura multipágina</p></div></footer>
+  <script src="widgets.js"></script>
+  
+</body>
+</html>

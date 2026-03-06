@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Widgets - Web de Alejandro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><div class="brand-title">Web de Alejandro</div><div class="brand-subtitle">Historia + widgets interactivos</div></a><nav class="nav"><a href="index.html" class="">Inicio</a>
+<a href="decada-moderada.html" class="">Década Moderada</a>
+<a href="bienio-progresista.html" class="">Bienio Progresista</a>
+<a href="union-liberal.html" class="">Unión Liberal</a>
+<a href="revolucion-1868.html" class="">Revolución 1868</a>
+<a href="sexenio-democratico.html" class="">Sexenio Democrático</a>
+<a href="widgets.html" class="active">Widgets</a>
+<a href="calculadora-pau.html" class="">Calculadora PAU</a>
+<a href="contacto.html" class="">Contacto</a></nav></div></header>
+  <section class="hero">
+    <div class="hero-card">
+      <div class="hero-copy">
+        <span class="eyebrow">Historia de España</span>
+        <h1 class="gradient-text">Widgets interactivos</h1>
+        <p>Todos los elementos dinámicos están reunidos aquí para que la parte histórica quede limpia y mejor organizada. He mantenido tu lógica JavaScript y la he presentado en tarjetas más visuales.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="widgets.html">Ver widgets</a>
+          <a class="btn btn-secondary" href="calculadora-pau.html">Ir a la calculadora PAU</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Retrato_de_Amadeo_I_%28M._Hebert%29.jpg/800px-Retrato_de_Amadeo_I_%28M._Hebert%29.jpg" alt="Widgets interactivos" loading="eager" referrerpolicy="no-referrer" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/No_image_available.svg/800px-No_image_available.svg.png'; this.alt='Imagen no disponible';" />
+      </div>
+    </div>
+  </section>
+
+  <main class="page-main">
+    <section class="widget-grid">
+      <article class="widget-card">
+        <h2>⏰ Reloj digital</h2>
+        <p class="lead">Hora actual en tiempo real.</p>
+        <div id="reloj-display" class="widget-box" style="font-size:2.8rem; font-weight:800; text-align:center; font-family:'Courier New', monospace;">00:00:00</div>
+      </article>
+
+      <article class="widget-card">
+        <h2>🌤️ Clima actual</h2>
+        <p class="lead">Busca el clima de cualquier ciudad.</p>
+        <div class="widget-actions">
+          <input type="text" id="ciudad-input" class="widget-input" placeholder="Ej: Madrid, París, Nueva York" />
+          <button class="widget-btn" onclick="obtenerClima()">Buscar clima</button>
+        </div>
+        <div id="clima-resultado" class="widget-box"><p style="color:#b9c6de;">Ingresa una ciudad para ver el clima.</p></div>
+      </article>
+
+      <article class="widget-card">
+        <h2>💱 Convertidor de monedas</h2>
+        <p class="lead">Convierte entre varias monedas en tiempo real.</p>
+        <div class="widget-actions">
+          <input type="number" id="monto" class="widget-input" placeholder="Cantidad" value="100" />
+          <select id="moneda-origen" class="widget-select">
+            <option value="USD">USD (Dólar)</option>
+            <option value="EUR">EUR (Euro)</option>
+            <option value="GBP">GBP (Libra)</option>
+            <option value="MXN">MXN (Peso Mexicano)</option>
+            <option value="ARS">ARS (Peso Argentino)</option>
+            <option value="CLP">CLP (Peso Chileno)</option>
+            <option value="JPY">JPY (Yen)</option>
+            <option value="CNY">CNY (Yuan)</option>
+          </select>
+          <button class="widget-btn" onclick="convertirMoneda()">Convertir</button>
+        </div>
+        <div id="resultado-moneda" class="widget-box"><p style="color:#b9c6de;">Ingresa un monto para convertir.</p></div>
+      </article>
+
+      <article class="widget-card">
+        <h2>💭 Cita del día</h2>
+        <p class="lead">Consejo inspirador aleatorio.</p>
+        <div id="cita-display" class="widget-box">
+          <p id="cita-texto" style="font-size:1.15rem; font-style:italic; text-align:center; margin-bottom:1rem;">Cargando cita...</p>
+          <p id="cita-autor" style="text-align:right; color:#b9c6de; font-weight:700;">— Autor</p>
+        </div>
+        <button class="widget-btn" onclick="obtenerCita()" style="margin-top:1rem; width:100%;">Nueva cita</button>
+      </article>
+
+      <article class="widget-card">
+        <h2>🖼️ Galería de imágenes</h2>
+        <p class="lead">Imágenes aleatorias de perros.</p>
+        <div id="imagenes-grid" class="widget-box" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem;"></div>
+        <button class="widget-btn" onclick="cargarImagenes()" style="margin-top:1rem; width:100%;">Cargar nuevas imágenes</button>
+      </article>
+
+      <article class="widget-card">
+        <h2>😂 Chiste aleatorio</h2>
+        <p class="lead">Un descanso rápido entre secciones.</p>
+        <div id="chiste-display" class="widget-box">
+          <p id="chiste-texto" style="font-size:1.08rem; text-align:center; width:100%;">Cargando chiste...</p>
+        </div>
+        <button class="widget-btn" onclick="obtenerChiste()" style="margin-top:1rem; width:100%;">Nuevo chiste</button>
+      </article>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><p>© 2026 Trabajo de Historia — Alejandro</p><p>Diseño renovado y estructura multipágina</p></div></footer>
+  <script src="widgets.js"></script>
+  <script>window.addEventListener("load", initWidgetsPage);</script>
+</body>
+</html>
